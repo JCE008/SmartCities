@@ -1,0 +1,237 @@
+@import url('./tokens.css');
+
+:root {
+  --page-width: 2066px;
+  --banner-height: 90px;
+  --content-padding-x: 32px;
+  --content-padding-y: 112px;
+  --gallery-gap: 20px;
+  --gallery-row-gap: 32px;
+  --footer-padding-y: 40px;
+  --text-base-size: 16px;
+  --font-stack: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-stack);
+  background-color: var(--color-content-bkg);
+  background-image: url('./images/daytimeBkg.png');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  color: var(--color-on-banner-bkg);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.banner {
+  background: var(--color-banner-bkg);
+  color: var(--color-on-banner-bkg);
+}
+
+.banner__content,
+.footer__content {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.banner__content {
+  min-height: var(--banner-height);
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+.banner__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.banner__name,
+.footer__name {
+  font-size: clamp(1.1rem, 1.3vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.banner__course {
+  font-size: clamp(0.8rem, 0.9vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.banner__student-id,
+.footer__copy {
+  font-size: clamp(0.9rem, 1vw, 1.25rem);
+  font-weight: 600;
+}
+
+.page {
+  background: var(--color-content-bkg);
+}
+
+.hero {
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
+    url('./images/daytimeBkg.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center top;
+  padding: var(--content-padding-y) var(--content-padding-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 530px;
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-on-hero);
+  margin: 0;
+  text-align: center;
+}
+
+.hero__frame {
+  width: min(100%, var(--page-width));
+  height: auto;
+}
+
+.hero__image {
+  width: 100%;
+  max-width: 2066px;
+  height: auto;
+  aspect-ratio: 2066 / 530;
+  object-fit: cover;
+}
+
+.gallery {
+  background: var(--color-content-bkg);
+  padding: 0 var(--content-padding-x) 112px;
+}
+
+.gallery__grid {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding-top: var(--content-padding-y);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gallery-row-gap) var(--gallery-gap);
+  justify-content: center;
+}
+
+.gallery__grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 592 / 401;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+
+.end-section {
+  background: var(--color-content-bkg);
+  padding: 0 var(--content-padding-x) 112px;
+}
+
+.end-section__content {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.end-section__image {
+  width: min(100%, 1088px);
+  height: auto;
+  aspect-ratio: 1088 / 656;
+  object-fit: cover;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero {
+    background: 
+      linear-gradient(rgba(17, 50, 81, 0.7), rgba(17, 50, 81, 0.7)),
+      url('./images/nightBkg.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center top;
+  }
+}
+
+.footer {
+  background: var(--color-banner-bkg);
+  color: var(--color-on-banner-bkg);
+  padding: var(--footer-padding-y) 0;
+}
+
+.footer__content {
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-image: url('./images/nightBkg.png');
+  }
+}
+
+@media (max-width: 920px) {
+  :root {
+    --content-padding-x: 20px;
+    --content-padding-y: 56px;
+    --gallery-row-gap: 20px;
+    --gallery-gap: 12px;
+  }
+
+  .banner__content,
+  .footer__content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .gallery__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .banner__name,
+  .footer__name {
+    font-size: 1.05rem;
+  }
+
+  .banner__course,
+  .banner__student-id,
+  .footer__copy {
+    font-size: 0.8rem;
+  }
+}
